@@ -10,6 +10,7 @@ clients:
     kickoff_date: "2026-12-17"
     close_date: "2027-03-31"
     project_type: linear
+    hide_tracker: true
 
   - slug: pew-research
     display_name: Pew Research
