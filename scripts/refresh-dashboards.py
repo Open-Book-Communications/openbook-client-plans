@@ -67,8 +67,10 @@ def monday_query(token: str, query: str, variables: dict | None = None) -> dict:
     return data["data"]
 
 
-def fetch_group_data(token: str, group_id: str) -> list[dict]:
-    """Fetch all items + subitems for a Monday group on the board."""
+def fetch_group_data(token: str, group_id: str, board_id: int = MONDAY_BOARD_ID) -> list[dict]:
+    """Fetch all items + subitems for a Monday group on the given board.
+    Defaults to the Active Projects board; pass board_id for pre-signed
+    clients still on Potential Projects or another board."""
     # Monday's items_page supports filtering by group via query_params
     query = """
     query ($boardId: [ID!]!, $groupIds: [String!]) {
@@ -99,7 +101,7 @@ def fetch_group_data(token: str, group_id: str) -> list[dict]:
     }
     """
     data = monday_query(token, query, {
-        "boardId": [str(MONDAY_BOARD_ID)],
+        "boardId": [str(board_id)],
         "groupIds": [group_id],
     })
     boards = data.get("boards", [])
@@ -537,8 +539,9 @@ def render_client(client_cfg: dict, token: str, jinja_env: Environment) -> str |
     print(f"\n{'='*60}")
     print(f"Processing: {slug} (group: {group_id})")
 
+    board_id = client_cfg.get("monday_board_id", MONDAY_BOARD_ID)
     try:
-        raw_items = fetch_group_data(token, group_id)
+        raw_items = fetch_group_data(token, group_id, board_id)
     except Exception as e:
         print(f"  ERROR fetching Monday data: {e}")
         return None

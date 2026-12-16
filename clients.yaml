@@ -3,6 +3,14 @@
 # Regenerated hourly on weekdays by .github/workflows/refresh-dashboards.yml
 
 clients:
+  - slug: goodness-collective
+    display_name: Goodness Collective
+    monday_board_id: 18404123444   # Potential Projects (pre-signing); move to default board when signed
+    monday_group_id: group_mma28ed2
+    kickoff_date: "2026-12-17"
+    close_date: "2027-03-31"
+    project_type: linear
+
   - slug: pew-research
     display_name: Pew Research
     monday_group_id: group_mm8sbb5a
