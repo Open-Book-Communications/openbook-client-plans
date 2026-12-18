@@ -5,7 +5,7 @@
 clients:
   - slug: goodness-collective
     display_name: Goodness Collective
-    monday_group_id: group_mma4qb5m
+    monday_group_id: group_mma482s0
     kickoff_date: "2026-12-17"
     close_date: "2027-03-31"
     project_type: linear
